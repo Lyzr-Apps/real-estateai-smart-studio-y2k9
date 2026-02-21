@@ -1,0 +1,116 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Inbound Call",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "voice_receptionist",
+        "type": "Agent",
+        "label": "Voice Receptionist Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69996f143f15947a386b5bda"
+      },
+      {
+        "id": "nurture_agent",
+        "type": "Agent",
+        "label": "Nurture Sequence Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69996f3af4d61186679a9371"
+      },
+      {
+        "id": "appointment_agent",
+        "type": "Agent",
+        "label": "Appointment Booking Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69996f3af4d61186679a9373"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Lead Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "voice_receptionist"
+      },
+      {
+        "source": "voice_receptionist",
+        "target": "nurture_agent"
+      },
+      {
+        "source": "voice_receptionist",
+        "target": "appointment_agent"
+      },
+      {
+        "source": "nurture_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "appointment_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "voice_receptionist",
+      "agent_id": "69996f143f15947a386b5bda",
+      "name": "Voice Receptionist Agent",
+      "type": "voice",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "tools": []
+    },
+    {
+      "node_id": "nurture_agent",
+      "agent_id": "69996f3af4d61186679a9371",
+      "name": "Nurture Sequence Agent",
+      "type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "voice_config": null,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "tool_source": "composio"
+        }
+      ]
+    },
+    {
+      "node_id": "appointment_agent",
+      "agent_id": "69996f3af4d61186679a9373",
+      "name": "Appointment Booking Agent",
+      "type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1.0,
+      "voice_config": null,
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "action_names": ["GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_CREATE_EVENT"],
+          "tool_source": "composio"
+        }
+      ]
+    }
+  ]
+}

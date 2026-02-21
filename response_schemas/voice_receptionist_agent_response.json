@@ -1,0 +1,23 @@
+{
+  "agent_id": "69996f143f15947a386b5bda",
+  "agent_name": "Voice Receptionist Agent",
+  "description": "Conducts inbound real estate calls using structured call steps (greeting, discovery, qualification, scoring, routing). Scores leads as Bad/Good/Great based on timeline urgency, property preferences, and motivation. Uses warm conversational tone. Attempts warm transfer for great leads during call.",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true,
+  "has_module_outputs": false,
+  "response_schema": {
+    "caller_name": "string",
+    "phone_number": "string",
+    "lead_score": "number",
+    "lead_category": "string",
+    "property_type": "string",
+    "location_preference": "string",
+    "budget_range": "string",
+    "timeline": "string",
+    "motivation_level": "string",
+    "key_notes": "string",
+    "recommended_action": "string",
+    "transcript": "string"
+  }
+}

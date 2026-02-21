@@ -1,0 +1,35 @@
+{
+  "agent_id": "69996f3af4d61186679a9373",
+  "agent_name": "Appointment Booking Agent",
+  "description": "Books appointments with human real estate agents for good/great leads. Checks agent availability and creates calendar events. Supports urgency flagging for great leads where warm transfer failed.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": false,
+  "response_schema": {
+    "appointment_date": "string",
+    "appointment_time": "string",
+    "agent_assigned": "string",
+    "meeting_type": "string",
+    "urgency_level": "string",
+    "lead_name": "string",
+    "lead_score": "number",
+    "property_interest": "string",
+    "preparation_notes": "string",
+    "confirmation_status": "string",
+    "calendar_event_id": "string"
+  },
+  "example_response": {
+    "appointment_date": "sample string",
+    "appointment_time": "sample string",
+    "agent_assigned": "sample string",
+    "meeting_type": "sample string",
+    "urgency_level": "sample string",
+    "lead_name": "sample string",
+    "lead_score": 0,
+    "property_interest": "sample string",
+    "preparation_notes": "sample string",
+    "confirmation_status": "sample string",
+    "calendar_event_id": "sample string"
+  }
+}

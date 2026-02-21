@@ -1,0 +1,29 @@
+{
+  "agent_id": "69996f3af4d61186679a9371",
+  "agent_name": "Nurture Sequence Agent",
+  "description": "Initiates a 4-week follow-up email drip sequence for bad leads. Generates personalized nurture emails based on call transcript data and lead information gathered during the call.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": false,
+  "response_schema": {
+    "email_subject": "string",
+    "email_body": "string",
+    "week_number": "number",
+    "recipient_email": "string",
+    "lead_name": "string",
+    "send_status": "string",
+    "next_email_date": "string",
+    "sequence_status": "string"
+  },
+  "example_response": {
+    "email_subject": "sample string",
+    "email_body": "sample string",
+    "week_number": 0,
+    "recipient_email": "sample string",
+    "lead_name": "sample string",
+    "send_status": "sample string",
+    "next_email_date": "sample string",
+    "sequence_status": "sample string"
+  }
+}
